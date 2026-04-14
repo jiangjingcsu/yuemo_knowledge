@@ -1,0 +1,77 @@
+spring:
+  application:
+    name: knowledge
+  profiles:
+    active: dev
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+  autoconfigure:
+    exclude:
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeChatAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAgentAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeEmbeddingAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAudioSpeechAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAudioTranscriptionAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeImageAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeRerankAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeVideoAutoConfiguration
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.yuemo.knowledge.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+# MinIO 配置
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://192.168.0.111:9000}
+  access-key: ${MINIO_ACCESS_KEY:admin}
+  secret-key: ${MINIO_SECRET_KEY:jiangjing}
+  bucket-name: ${MINIO_BUCKET_NAME:knowledge-images}
+
+# Security 配置
+security:
+  auth:
+    # 允许放行的路径
+    permit-all-paths:
+      - /api/user/send-code
+      - /api/user/register
+      - /api/user/login
+      - /api/user/check-username
+      - /api/user/check-email
+      - /api/user/send-reset-code
+      - /api/user/reset-password
+      - /v3/api-docs/**
+      - /swagger-ui/**
+      - /swagger-ui.html
+
+# CORS 跨域配置
+cors:
+  # 允许的源（生产环境建议配置具体的域名）
+  allowed-origins:
+    - http://localhost:5566
+    - http://127.0.0.1:5566
+  # 允许的方法
+  allowed-methods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - OPTIONS
+    - PATCH
+  # 允许的头部
+  allowed-headers:
+    - "*"
+  # 允许携带凭证
+  allow-credentials: true
+  # 预检请求缓存时间（秒）
+  max-age: 3600

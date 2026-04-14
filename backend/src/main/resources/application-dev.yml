@@ -1,0 +1,62 @@
+server:
+  port: 8090
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:192.168.0.111}:${DB_PORT:3306}/knowledge_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:jiangjing}
+    hikari:
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:20}
+      idle-timeout: ${DB_POOL_IDLE_TIMEOUT:30000}
+      pool-name: KnowledgeHikariPool
+      max-lifetime: ${DB_POOL_MAX_LIFETIME:1800000}
+      connection-timeout: ${DB_POOL_CONN_TIMEOUT:30000}
+  data:
+    redis:
+      host: ${REDIS_HOST:192.168.0.111}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:jiangjing}
+      database: 0
+      timeout: 10000ms
+  ai:
+    vectorstore:
+      milvus:
+        client-host: ${AI_MILVUS_HOST:192.168.0.113}
+        client-port: ${AI_MILVUS_PORT:19530}
+        database-name: ${AI_MILVUS_DATABASE:default}
+        collection-name: ${AI_MILVUS_COLLECTION:knowledge}
+        embedding-dimension: ${AI_MILVUS_DIMENSION:384}
+
+  # 邮件配置（如不需要请注释）
+  mail:
+    host: ${MAIL_HOST:smtp.qq.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+# Spring AI Alibaba 配置
+# ai:
+#   dashscope:
+#     api-key: ${AI_DASHSCOPE_API_KEY:your-api-key-here}
+#     base-url: ${AI_DASHSCOPE_BASE_URL:https://dashscope.aliyuncs.com/api/v1}
+
+# Spring AI Milvus 向量数据库配置
+
+jwt:
+  secret: ${JWT_SECRET:Uz1ThIzLHoHgM6RTeE+RKYK5gYRFe9bssg0CaOAVnTLijk9GyMh65QU0VRlGj1cXSPISe5o1lI9AQ2wyYka1uQ==}
+  expiration: 86400000
+
+logging:
+  level:
+    com.yuemo.knowledge: debug
+    org.springframework.web: info
